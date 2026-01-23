@@ -20,6 +20,7 @@ class UserProfile(AbstractUser):
         return f'{self.username}, {self.last_name}'
 
 
+
 class Region(models.Model):
     region_name = models.CharField(max_length=50)
 
@@ -51,31 +52,39 @@ class Property(models.Model):
     ('Участок', 'Участок'),
     ('Коммерческая недвижимость', 'недвижимость'))
     property_type = models.CharField(max_length=100, choices=PropertyTypeChoices)
-    region = models.ForeignKey(Region, on_delete=models.CASCADE)
-    city = models.ForeignKey(City, on_delete=models.CASCADE)
+    region = models.ForeignKey(Region, on_delete=models.CASCADE, related_name='property')
+    city = models.ForeignKey(City, on_delete=models.CASCADE, related_name='property')
     district = models.ForeignKey(District, on_delete=models.CASCADE)
     address = models.CharField(max_length=100)
     area = models.PositiveSmallIntegerField()
     price = models.PositiveSmallIntegerField()
     rooms = models.PositiveSmallIntegerField(validators=[MinValueValidator(1),
-                                                         MaxValueValidator(30)])
+                                                         MaxValueValidator(30)],
+                                             null=True, blank=True)
     floor = models.PositiveSmallIntegerField(validators=[MinValueValidator(1),
-                                                         MaxValueValidator(30)])
+                                                         MaxValueValidator(30)],
+                                             null=True, blank=True)
     total_floor = models.PositiveSmallIntegerField(validators=[MinValueValidator(1),
-                                                               MaxValueValidator(30)])
+                                                               MaxValueValidator(30)],
+                                                   null=True, blank=True)
     images = models.ImageField(upload_to='property_images', null=True, blank=True)
-    document = models.BooleanField()
+    document = models.BooleanField(null=True, blank=True)
     seller = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'{self.title}, {self.seller}'
 
 
 
 class Review(models.Model):
     author = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
+    property = models.ForeignKey(Property, on_delete=models.CASCADE, null=True, blank=True, related_name='reviews')
+
     rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1),
                                                           MaxValueValidator(5)])
     comment = models.TextField()
-    date_publication = models.DateTimeField()
+    date_publication = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.author
+        return f'{self.author}, {self.comment}'
 
