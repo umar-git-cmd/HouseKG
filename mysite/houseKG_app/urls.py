@@ -18,4 +18,7 @@ urlpatterns = [
     path('regions/<int:pk>/', RegionDetailAPIView.as_view(), name='region_detail'),
     path('city/', CityListAPIView.as_view(), name='city_list'),
     path('city/<int:pk>/', CityDetailAPIView.as_view(), name='city_detail'),
+    path('register/', RegisterView.as_view(), name='register'),
+    path('login/', CustomLoginView.as_view(), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
 ]

@@ -9,7 +9,7 @@ class UserProfile(AbstractUser):
     avatar = models.ImageField(upload_to='avatar_images', null=True, blank=True)
     phone = PhoneNumberField()
     RoleChoices = (
-        ('admin', 'Admin'),
+        ('admin', 'admin'),
         ('seller', 'seller'),
         ('buyer', 'buyer'),
     )
